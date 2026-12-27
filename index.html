@@ -93,6 +93,7 @@ nav ul .btn:hover{color:var(--ink)}
 .v::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(18,22,21,.85))}
 .v .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:1px solid var(--ink);background:rgba(28,33,32,.45);display:grid;place-items:center;z-index:1}
 .v .t{position:absolute;left:20px;bottom:16px;z-index:1;font:italic 500 24px "Cormorant Garamond",serif}
+.v .t small{display:block;font:300 13px Jost,sans-serif;color:var(--mute);margin-top:4px;letter-spacing:.03em}
 .grid .v:first-child .pl{width:88px;height:88px}
 .grid .v:first-child .t{font-size:clamp(26px,3vw,36px)}
 .lb{position:fixed;inset:0;z-index:20;background:rgba(10,12,12,.92);display:none;place-items:center;padding:16px}
@@ -216,9 +217,10 @@ footer img{width:220px;height:auto}
 
 <script>
 {
-const V=['LeHg0IqJSpc','2zEMPx4bPw4','6rlHXoR3iB4','ld1ro1G4RcA','6iLkWoI1LG4','bsJQ7LUNj4Q','8PXbXJYZ8es'];
+const V=[['LeHg0IqJSpc','Patrick & Becca'],['2zEMPx4bPw4','Vinod & Anuki'],['6rlHXoR3iB4','Devindi & Anuradha'],['ld1ro1G4RcA','Thanuri & Krishmal'],['6iLkWoI1LG4','Annika & Harry'],['bsJQ7LUNj4Q','Shenella & Shehan'],['8PXbXJYZ8es','Shavini & Sachith']];
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const inline=!/claude/.test(location.hostname);
-document.getElementById('grid').innerHTML=V.map((id,i)=>`<a class="v" href="https://youtu.be/${id}" target="_blank" rel="noopener" data-id="${id}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="Wedding highlight film ${i+1}" loading="lazy"><span class="pl"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#e2e1da"/></svg></span><span class="t">Wedding highlight</span></a>`).join('');
+document.getElementById('grid').innerHTML=V.map(([id,n])=>`<a class="v" href="https://youtu.be/${id}" target="_blank" rel="noopener" data-id="${id}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${esc(n)} wedding highlight film" loading="lazy"><span class="pl"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#e2e1da"/></svg></span><span class="t">${esc(n)}<small>Wedding highlight</small></span></a>`).join('');
 const lb=document.getElementById('lb'),lbv=document.getElementById('lbv');
 const close=()=>{lb.classList.remove('on');lbv.innerHTML=''};
 document.getElementById('grid').addEventListener('click',e=>{const a=e.target.closest('.v');if(!a||!inline)return;e.preventDefault();lbv.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Wedding highlight"></iframe>`;lb.classList.add('on')});
